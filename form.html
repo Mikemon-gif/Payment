@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment - USDT TRC20</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="payment-container">
+        <div class="header">
+            <div class="security-badge">🔒 SSL Secured</div>
+            <h1>Secure Payment</h1>
+            <p>Complete your transaction safely</p>
+        </div>
+
+    <!-- Success Page -->
+    <div class="success-page" id="successPage">
+        <div class="success-card">
+            <div class="binance-brand">
+                <div class="binance-logo-small">B</div>
+                Binance Pay
+            </div>
+            
+            <div class="success-icon">
+                <div class="checkmark">✓</div>
+            </div>
+            
+            <h1 class="success-title">Payment Successful!</h1>
+            <p class="success-subtitle">Your USDT TRC20 transaction has been completed successfully</p>
+            
+            <div class="transaction-details">
+                <div class="detail-row">
+                    <span class="detail-label">Transaction ID</span>
+                    <span class="detail-value" id="finalTransactionId">TXN123456789</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Amount</span>
+                    <span class="detail-value" id="finalAmount">$100.00</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Payment Method</span>
+                    <span class="detail-value">USDT TRC20</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value" style="color: #10b981;">Completed</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Date & Time</span>
+                    <span class="detail-value" id="transactionDate">-</span>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="downloadReceipt()">Download Receipt</button>
+                <button class="btn btn-primary" onclick="goHome()">Continue</button>
+            </div>
+        </div>
+    </div>
+
+        <div class="form-container">
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                    <div class="error" id="fullNameError">Please enter your full name</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error" id="emailError">Please enter a valid email address</div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                        <div class="error" id="phoneError">Please enter your phone number</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country *</label>
+                        <select id="country" name="country" required>
+                            <option value="">Select Country</option>
+                            <option value="US">United States</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="CA">Canada</option>
+                            <option value="AU">Australia</option>
+                            <option value="DE">Germany</option>
+                            <option value="FR">France</option>
+                            <option value="JP">Japan</option>
+                            <option value="KR">South Korea</option>
+                            <option value="SG">Singapore</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                        <div class="error" id="countryError">Please select your country</div>
+                    </div>
+                </div>
+
+                <div class="payment-method">
+                    <h3>
+                        <span class="binance-logo">B</span>
+                        Binance Pay - USDT TRC20
+                    </h3>
+                    <p>Fast, secure, and low-fee payments</p>
+                    <div class="wallet-address">
+                        <strong>Wallet Address:</strong><br>
+                        TXdqx3V1uyZ69JeoyS7SipbtARdtiMJzyP
+                    </div>
+                </div>
+
+                <div class="amount-display">
+                    <h3>Amount to Pay</h3>
+                    <div class="price" id="amountDisplay">$100.00</div>
+                    <p>≈ <span id="usdtAmount">100.00</span> USDT</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Payment Amount (USD) *</label>
+                    <input type="number" id="amount" name="amount" min="1" step="0.01" value="100.00" required>
+                    <div class="error" id="amountError">Please enter a valid amount</div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Complete Payment
+                </button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <h3>Processing Payment...</h3>
+                <p>Please wait while we process your USDT TRC20 transaction</p>
+            </div>
+
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
